@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bd28o4421r1cw"]
+
+[ext_resource type="Script" uid="uid://btbc72qxvig1s" path="res://scripts/timer.gd" id="1_srplv"]
+[ext_resource type="AudioStream" uid="uid://bc3o4u1a30tf5" path="res://Flappy_Bird_assets by kosresetr55/Sound Efects/point.wav" id="2_5lxq6"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_srplv"]
+font_color = Color(0, 0, 0, 1)
+
+[node name="Control" type="Control" unique_id=1264048724]
+z_index = 4
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_srplv")
+
+[node name="Timer" type="Timer" parent="." unique_id=2147141205 groups=["timer"]]
+
+[node name="Label" type="Label" parent="." unique_id=79226253]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+label_settings = SubResource("LabelSettings_srplv")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1142687980]
+stream = ExtResource("2_5lxq6")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

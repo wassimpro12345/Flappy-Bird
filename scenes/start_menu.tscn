@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://b5edlt71wusg1"]
+
+[ext_resource type="Texture2D" uid="uid://bmplp30urbrrp" path="res://Flappy_Bird_assets by kosresetr55/UI/message.png" id="1_ouf4f"]
+[ext_resource type="Script" uid="uid://dv6ybe32xnc1i" path="res://scripts/start_menu.gd" id="1_thu50"]
+
+[node name="Control" type="CanvasLayer" unique_id=449582855]
+script = ExtResource("1_thu50")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1698826970]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -92.0
+offset_top = -133.5
+offset_right = 92.0
+offset_bottom = 133.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_ouf4f")
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=1156915334]
+process_mode = 2
+offset_right = 1155.0
+offset_bottom = 648.0
+
+[connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]

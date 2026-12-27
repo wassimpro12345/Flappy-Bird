@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://cgvdfdvj4rvdt"]
+
+[ext_resource type="Texture2D" uid="uid://cufphl65n7b77" path="res://Flappy_Bird_assets by kosresetr55/UI/gameover.png" id="1_bqrrl"]
+[ext_resource type="Script" uid="uid://b1x8vyebpuemf" path="res://scripts/loss.gd" id="1_clwuq"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=1794695647 groups=["losse"]]
+script = ExtResource("1_clwuq")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1903301266 groups=["loss"]]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -96.0
+offset_top = -21.0
+offset_right = 96.0
+offset_bottom = 21.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_bqrrl")
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=601499268]
+process_mode = 2
+offset_right = 1153.0
+offset_bottom = 652.0
+
+[connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]

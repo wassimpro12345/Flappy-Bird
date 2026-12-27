@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://co8skff2euh6b"]
+
+[ext_resource type="Script" uid="uid://ubim5cdq6gtv" path="res://scripts/flappy_bird.gd" id="1_inwqo"]
+[ext_resource type="Texture2D" uid="uid://dyv1sigsw6ac4" path="res://Flappy_Bird_assets by kosresetr55/Game Objects/yellowbird-downflap.png" id="1_m3bpb"]
+[ext_resource type="Texture2D" uid="uid://bjwtk1om4oc0" path="res://Flappy_Bird_assets by kosresetr55/Game Objects/yellowbird-midflap.png" id="2_inwqo"]
+[ext_resource type="Texture2D" uid="uid://dvrupbw8t0ej1" path="res://Flappy_Bird_assets by kosresetr55/Game Objects/yellowbird-upflap.png" id="3_ccgm5"]
+[ext_resource type="AudioStream" uid="uid://dmmedukmo5kne" path="res://Flappy_Bird_assets by kosresetr55/Sound Efects/die.ogg" id="5_ccgm5"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_y51wb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_m3bpb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_inwqo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ccgm5")
+}],
+"loop": 1,
+"name": &"fly",
+"speed": 6.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rwgxs"]
+radius = 13.0
+height = 32.0
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1635534097 groups=["bird"]]
+z_index = 2
+script = ExtResource("1_inwqo")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=877397687]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_y51wb")
+animation = &"fly"
+frame_progress = 0.08903774
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=580906652]
+rotation = -1.5707964
+shape = SubResource("CapsuleShape2D_rwgxs")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=347543042]
+process_mode = 2
+stream = ExtResource("5_ccgm5")
